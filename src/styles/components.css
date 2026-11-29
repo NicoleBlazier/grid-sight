@@ -1,0 +1,54 @@
+/* Shared UI primitives; uses existing foundation tokens. */
+.gs-button { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--button-height); padding:var(--space-2) var(--space-5); border:1px solid transparent; border-radius:var(--radius-pill); font:inherit; font-size:var(--font-size-sm); font-weight:var(--font-weight-medium); cursor:pointer; transition:background var(--duration-fast), color var(--duration-fast); }
+.gs-button--primary { background:var(--color-primary); color:var(--color-on-primary); }
+.gs-button--primary:hover:not(:disabled):not([aria-disabled=true]) { background:var(--color-primary-hover); }
+.gs-button--primary:active:not(:disabled):not([aria-disabled=true]) { background:var(--color-primary-pressed); }
+.gs-button--secondary { background:transparent; border-color:var(--color-control-border); color:var(--color-text); }
+.gs-button--text { background:transparent; color:var(--color-primary-hover); }
+.gs-button--secondary:hover:not(:disabled):not([aria-disabled=true]), .gs-button--text:hover:not(:disabled):not([aria-disabled=true]) { background:var(--color-accent-surface); }
+.gs-button--secondary:active:not(:disabled):not([aria-disabled=true]), .gs-button--text:active:not(:disabled):not([aria-disabled=true]) { border-color:var(--color-primary); }
+.gs-button:disabled { background:var(--color-disabled-surface); color:var(--color-disabled-text); cursor:not-allowed; }
+.gs-button[aria-busy=true] { cursor:progress; }
+.gs-spinner { animation:gs-spin 1s linear infinite; }
+@keyframes gs-spin { to { transform:rotate(360deg); } }
+.gs-card { min-width:0; padding:var(--space-5); border:1px solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-surface); }
+.gs-card-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-3); margin-bottom:var(--space-4); }
+.gs-card-header h2 { font-size:var(--font-size-lg); }
+.gs-muted { font-size:var(--font-size-sm); color:var(--color-text-muted); overflow-wrap:anywhere; }
+.gs-metric { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-2); min-height:9rem; }
+.gs-metric-label { font-size:var(--font-size-sm); font-weight:var(--font-weight-medium); color:var(--color-text-muted); }
+.gs-metric-value { font-size:var(--font-size-xl); font-weight:var(--font-weight-semibold); font-variant-numeric:tabular-nums; line-height:var(--line-height-tight); overflow-wrap:anywhere; }
+.gs-metric-grid { display:grid; grid-template-columns:repeat(var(--kpi-columns),minmax(0,1fr)); gap:var(--space-4); }
+.gs-badge { display:inline-flex; align-items:center; padding:var(--space-1) var(--space-2); border-radius:var(--radius-sm); font-size:var(--font-size-xs); font-weight:var(--font-weight-medium); background:var(--color-disabled-surface); color:var(--color-text); }
+.gs-badge--accent { background:var(--color-accent-surface); color:var(--color-primary-hover); }
+.gs-badge--success { background:var(--color-success-surface); color:var(--color-success); }
+.gs-badge--error { background:var(--color-error-surface); color:var(--color-error); }
+.gs-alert { display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--space-3); padding:var(--space-4); border:1px solid transparent; border-radius:var(--radius-md); font-size:var(--font-size-sm); }
+.gs-alert > svg { flex-shrink:0; }
+.gs-alert-content { flex:1 1 12rem; min-width:0; }
+.gs-alert--info { background:var(--color-accent-surface); color:var(--color-text); }
+.gs-alert--success { background:var(--color-success-surface); color:var(--color-success); }
+.gs-alert--error { background:var(--color-error-surface); color:var(--color-error); border-color:var(--color-error); }
+.gs-empty { min-height:9rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-3); text-align:center; padding:var(--space-4); }
+.gs-empty h3 { font-size:var(--font-size-base); }
+.gs-skeleton { display:grid; gap:var(--space-3); padding:var(--space-3) 0; }
+.gs-skeleton-lines { display:grid; gap:var(--space-3); }
+.gs-skeleton-lines span { height:1rem; border-radius:var(--radius-sm); background:var(--color-disabled-surface); animation:gs-pulse 1.5s ease-in-out infinite alternate; }
+.gs-skeleton-lines span:nth-child(even) { width:75%; }
+@keyframes gs-pulse { to { opacity:.55; } }
+.gs-source { display:grid; gap:var(--space-1); color:var(--color-text-muted); font-size:var(--font-size-xs); }
+.gs-source-heading { text-transform:uppercase; font-weight:var(--font-weight-medium); }
+/* Keep sidebar divider neutral; do not remove keyboard focus outlines. */
+.sidebar { border-inline-end-color:var(--color-border); }
+@media (forced-colors:active) { .gs-button, .gs-badge, .gs-alert { border:1px solid ButtonText; } }
+
+/* Shared visual refinement: distinguish data surfaces from the workspace. */
+.gs-card { background: #fffefb; padding: var(--space-5); }
+.gs-metric { min-height: 8rem; gap: var(--space-1); }
+.gs-metric-value { letter-spacing: -.025em; font-weight: var(--font-weight-semibold); }
+.gs-metric .gs-muted { margin-top: var(--space-2); }
+.gs-metric .gs-muted:empty { margin-top: 0; }
+.gs-source { overflow-wrap: anywhere; line-height: 1.5; }
+.gs-source-heading { letter-spacing: .025em; }
+@media (max-width: 639px) { .gs-card { padding: var(--space-4); } }
+@media (forced-colors: active) { .gs-card { background: Canvas; } }

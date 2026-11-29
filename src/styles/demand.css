@@ -1,0 +1,26 @@
+.demand-page{display:grid;gap:var(--space-5);min-width:0}
+.demand-filters{display:grid;grid-template-columns:minmax(155px,1fr) minmax(145px,1fr) minmax(110px,.65fr) minmax(190px,1.3fr) auto;gap:var(--space-3);align-items:end}
+.demand-filters .gs-field{min-width:0}
+.demand-filters select{width:100%;min-width:0}
+.demand-summary{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
+.demand-variance-plot{height:180px;min-width:0}
+.demand-page .gs-pagination{margin-top:var(--space-4)}
+@media(max-width:1199px){.demand-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.demand-filters .gs-button{justify-self:start}.demand-summary{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+@media(max-width:767px){.demand-summary{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:639px){.demand-filters{grid-template-columns:minmax(0,1fr)}.demand-page{gap:var(--space-4)}}
+
+/* Four aligned fields, then a compact action row. DOM and keyboard order remain unchanged. */
+.demand-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.demand-filters > .gs-button { justify-self: end; align-self: end; }
+.demand-page > .gs-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.demand-page > .gs-source > p { min-width: 0; }
+.demand-page > .gs-source > .gs-source-heading { flex-basis: 100%; }
+@media (min-width: 1200px) {
+  .demand-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .75fr) minmax(0, 1.3fr); }
+  .demand-filters > .gs-button:nth-child(5) { grid-column: 3; }
+  .demand-filters > .gs-button:nth-child(6) { grid-column: 4; }
+}
+@media (max-width: 639px) {
+  .demand-filters { grid-template-columns: minmax(0, 1fr); }
+  .demand-filters > .gs-button { justify-self: start; }
+}

@@ -1,0 +1,19 @@
+/* Inter and Roboto Mono are specified in Figma. Font assets are not bundled;
+   local/system fallbacks work offline until font packages are installed. */
+:root {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6 { font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); overflow-wrap: anywhere; }
+h1 { font-size: var(--font-size-2xl); }
+h2 { font-size: var(--font-size-lg); }
+h3 { font-size: var(--font-size-base); }
+h4, h5, h6 { font-size: var(--font-size-sm); }
+small { font-size: var(--font-size-xs); }
+code, kbd, samp, pre { font-family: var(--font-mono); }
+pre { overflow-x: auto; }
+.text-metric { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); font-variant-numeric: tabular-nums; }

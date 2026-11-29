@@ -1,0 +1,27 @@
+.regional-page {display:grid;gap:var(--space-5);min-width:0}
+.regional-filters {display:grid;grid-template-columns:minmax(170px,1fr) minmax(165px,1fr) auto minmax(200px,1.2fr);gap:var(--space-4);align-items:end}
+.regional-filters .gs-source {align-self:center}
+.regional-note {color:var(--color-text-muted);font-size:var(--font-size-xs);line-height:1.5}
+.regional-page .gs-metric-value,.regional-detail .gs-metric-value {font-size:clamp(1.1rem,2vw,1.875rem)}
+.regional-search {display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3);margin-block:var(--space-3)}
+.regional-search input {min-height:var(--field-height);border:1px solid var(--color-control-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);background:var(--color-surface);color:var(--color-text);max-width:100%}
+.regional-search .regional-note {margin-inline-start:auto}
+.regional-method {background:var(--color-accent-surface);border-radius:var(--radius-lg);padding:var(--space-4);margin-top:var(--space-4);font-size:var(--font-size-sm);display:grid;gap:var(--space-2)}
+.regional-detail {display:grid;gap:var(--space-4);padding:var(--space-4);min-width:0}
+.regional-detail-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+@media(max-width:1199px){.regional-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.regional-filters .gs-button{justify-self:start}}
+@media(max-width:639px){.regional-filters{grid-template-columns:minmax(0,1fr)}.regional-search .regional-note{margin-inline-start:0}.regional-detail-grid{grid-template-columns:minmax(0,1fr)}}
+
+.regional-filters { align-items: start; }
+.regional-filters > .gs-button { align-self: start; margin-top: calc(var(--font-size-sm) * 1.5 + var(--space-2)); }
+.regional-page > .cluster { margin-top: calc(-1 * var(--space-2)); }
+.regional-search input { width: min(100%, 20rem); background: #fffefb; }
+@media (min-width: 1200px) { .regional-filters .gs-source { align-self: start; } }
+@media (forced-colors: active) { .regional-search input { background: Field; } }
+@media (max-width: 639px) { .regional-filters > .gs-button { margin-top: 0; } }
+
+.regional-search-input { position:relative; width:min(100%,20rem); }
+.regional-search-input svg { position:absolute; inset-inline-start:12px; top:50%; transform:translateY(-50%); color:var(--color-text-muted); pointer-events:none; }
+.regional-search .regional-search-input input { width:100%; padding-inline-start:40px; }
+
+.regional-detail-grid .gs-metric{min-height:0}

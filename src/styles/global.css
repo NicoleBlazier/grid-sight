@@ -1,0 +1,17 @@
+html { background: var(--color-background); color: var(--color-text); }
+body { min-inline-size: 0; min-block-size: 100vh; }
+#root { min-block-size: 100vh; }
+a { color: var(--color-primary); text-underline-offset: 0.2em; }
+a:hover { color: var(--color-primary-hover); }
+:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+::selection { color: var(--color-text); background: var(--color-accent-surface); }
+/* Keep the existing starter application usable until the shell is built. */
+.starter { max-inline-size: 48rem; margin-inline: auto; padding: var(--space-8) var(--content-padding); }
+.starter h1 { margin-block: var(--space-2) var(--space-4); }
+.eyebrow { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}

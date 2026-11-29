@@ -1,0 +1,65 @@
+/* Mobile-only overrides. Desktop and tablet keep their existing styles. */
+.mobile-nav-toggle { display: none; }
+@media (max-width: 639px) {
+  .app-shell, .app-shell.app-shell--collapsed { display: grid; grid-template-columns: minmax(0,1fr); --content-padding: 16px; --kpi-columns: 1; }
+  .app-shell > .sidebar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items:center; position: static; height:auto; min-width:0; padding:8px 16px; gap:8px; border-inline-end:0; border-block-end:1px solid var(--color-border); overflow:visible; }
+  .app-shell .sidebar .brand { justify-content:flex-start; padding:0; }
+  .app-shell .sidebar .brand-full { display:inline-flex; }
+  .app-shell .sidebar .brand-short { display:none; }
+  .app-shell .sidebar .mobile-nav-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 12px; border:1px solid var(--color-control-border); border-radius:var(--radius-md); background:transparent; color:var(--color-text); font:inherit; font-size:var(--font-size-sm); cursor:pointer; }
+  .app-shell .sidebar .workspace-nav { display:none; grid-column:1/-1; }
+  .app-shell .sidebar.sidebar--mobile-open .workspace-nav { display:flex; flex-direction:column; }
+  .app-shell .sidebar .nav-label { display:inline; }
+  .app-shell .sidebar .nav-item { justify-content:flex-start; padding:8px 12px; min-height:44px; }
+  .app-shell .sidebar .sidebar-footer { display:none; }
+  .app-shell .workspace-main, .app-shell .page-content { min-width:0; max-width:100%; }
+  .app-shell .page-header { padding:16px; gap:12px; flex-wrap:wrap; }
+  .app-shell .page-heading { flex:1 1 100%; }
+  .app-shell .profile-label { min-height:44px; }
+  .app-shell .data-banner { padding:10px 16px; gap:4px; display:grid; }
+  .app-shell .page-content { padding:16px 16px 24px; }
+  .page-content :is(.overview-page,.demand-page,.regional-page,.reports-page,.settings-page,.settings-form) { gap:16px; min-width:0; }
+  .page-content :is(.overview-filters,.regional-filters,.demand-filters,.reports-filters,.settings-grid,.overview-lower,.demand-summary) { grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
+  .page-content :is(.overview-filters,.regional-filters,.demand-filters) > .gs-button { margin-top:0; justify-self:start; grid-column:auto; }
+  .page-content .gs-metric-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .page-content .gs-card { padding:16px; min-width:0; }
+  .page-content .gs-metric, .gs-drawer .gs-metric { min-height:0; }
+  .page-content .gs-metric-value, .gs-drawer .gs-metric-value { font-size:1.5rem; }
+  .page-content .gs-source { min-width:0; overflow-wrap:anywhere; }
+  .app-shell :is(.gs-field,.gs-filter,.gs-filter-panel,.gs-filter-trigger) { min-width:0; max-width:100%; }
+  .app-shell .gs-filter-panel { position:static; width:100%; padding:12px; }
+  .app-shell .gs-field :is(input[type=date],select), .app-shell .gs-filter-trigger, .app-shell .regional-search input { min-width:0; max-width:100%; font-size:16px; }
+  .app-shell .gs-filter-trigger { white-space:normal; overflow-wrap:anywhere; }
+  .app-shell .gs-filter-actions { justify-content:flex-start; }
+  .page-content .regional-search-input { width:100%; }
+  .page-content .gs-table-scroll, .gs-drawer .gs-table-scroll, .gs-chart-readings { min-width:0; max-width:100%; overflow-x:auto; }
+  .page-content .gs-data-table { min-width:32rem; }
+  .page-content .gs-pagination { align-items:flex-start; }
+  .page-content .gs-pagination-actions { max-width:100%; flex-wrap:wrap; }
+  .page-content .reports-actions { justify-content:flex-start; }
+  .page-content .reports-actions .gs-button--primary { width:100%; }
+  .gs-chart, .gs-chart-plot { min-width:0; max-width:100%; }
+  .gs-chart .gs-chart-heading { align-items:flex-start; gap:8px; }
+  .gs-chart .gs-chart-legend { gap:6px; }
+  .gs-chart .gs-chart-legend button { padding-inline:10px; }
+  .gs-chart .gs-chart-plot { height:240px; }
+  .page-content .gs-zone-compact li { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+  .page-content .gs-zone-numbers { display:flex; flex-wrap:wrap; justify-content:flex-end; overflow-wrap:anywhere; }
+  .page-content .gs-zone-exact summary { min-height:44px; display:flex; align-items:center; gap:4px; }
+  .gs-drawer { width:100%; max-width:100%; padding:16px; border:0; }
+  .gs-drawer .gs-drawer-header { top:-16px; }
+  .gs-drawer .regional-detail { padding:0; gap:16px; }
+  .gs-drawer .regional-detail-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .gs-drawer .gs-card { padding:16px; }
+  .page-content .settings-options { padding:12px; }
+}
+
+/* Keep the mobile navigation row intrinsic while lazy routes load.
+   The main row absorbs remaining viewport height, not the header. */
+@media (max-width: 639px) {
+  .app-shell, .app-shell.app-shell--collapsed {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: start;
+  }
+  .app-shell > .sidebar { align-self: start; }
+}
