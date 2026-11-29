@@ -22,16 +22,19 @@ export function useDemandRange(source: 'ERCOT' | 'EIA', range: DateRange, maxDat
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     refetchIntervalInBackground: false,
-    refetchInterval: () => readPreferences().autoRefresh ? refreshInterval(source, dates, centralToday()) : false,
+    refetchInterval: () =>
+      readPreferences().autoRefresh ? refreshInterval(source, dates, centralToday()) : false,
     retry: false,
-    queryFn: async ({signal}): Promise<DemandRangeResult> => {
+    queryFn: async ({ signal }): Promise<DemandRangeResult> => {
       if (!dates.length) throw new ApiRequestError('Choose a range of one to seven days.', 400)
       const result: (ErcotDay | EiaDay)[] = []
       const failedDates: string[] = []
       for (const [index, date] of dates.entries()) {
         if (signal.aborted) throw new DOMException('Request cancelled', 'AbortError')
         try {
-          result.push(await (source === 'ERCOT' ? fetchErcotDay(date, signal) : fetchEiaDay(date, signal)))
+          result.push(
+            await (source === 'ERCOT' ? fetchErcotDay(date, signal) : fetchEiaDay(date, signal)),
+          )
         } catch (error) {
           if (signal.aborted) throw new DOMException('Request cancelled', 'AbortError')
           if (error instanceof ApiRequestError && error.status === 429) {
@@ -42,7 +45,8 @@ export function useDemandRange(source: 'ERCOT' | 'EIA', range: DateRange, maxDat
           failedDates.push(date)
         }
       }
-      if (!result.length) throw new ApiRequestError('No selected dates could be retrieved. Refresh to retry.')
+      if (!result.length)
+        throw new ApiRequestError('No selected dates could be retrieved. Refresh to retry.')
       return { days: result, failedDates }
     },
   })

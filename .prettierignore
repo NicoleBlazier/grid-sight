@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.netlify/
+.git/
+.idea/
+.vscode/
+.env
+.env.*
+package-lock.json
+*.tsbuildinfo
+*.log
+docs/reference/

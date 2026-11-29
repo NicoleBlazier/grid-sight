@@ -1,8 +1,12 @@
 const MINUTE = 60_000
-export function pollingInterval(source: 'ERCOT' | 'EIA', dates: readonly string[], today: string): number | false {
-  if (source === 'EIA' || !dates.length || !dates.some(date => date >= today)) return false
+export function pollingInterval(
+  source: 'ERCOT' | 'EIA',
+  dates: readonly string[],
+  today: string,
+): number | false {
+  if (source === 'EIA' || !dates.length || !dates.some((date) => date >= today)) return false
   // Mixed ranges refresh at the slower cadence to reduce redundant historical requests.
-  return dates.every(date => date > today) ? MINUTE : 5 * MINUTE
+  return dates.every((date) => date > today) ? MINUTE : 5 * MINUTE
 }
 export function retryAfterMs(header: string | null, now = Date.now()): number {
   if (header && /^\d+$/.test(header.trim())) {
@@ -22,7 +26,13 @@ export function recordRateLimit(header: string | null, now = Date.now()): void {
 export function cooldownRemaining(now = Date.now()): number {
   return Math.max(0, blockedUntil - now)
 }
-export function refreshInterval(source: 'ERCOT' | 'EIA', dates: readonly string[], today: string): number | false {
+export function refreshInterval(
+  source: 'ERCOT' | 'EIA',
+  dates: readonly string[],
+  today: string,
+): number | false {
   const interval = pollingInterval(source, dates, today)
-  return interval === false ? false : Math.min(2_147_483_647, Math.max(interval, cooldownRemaining()))
+  return interval === false
+    ? false
+    : Math.min(2_147_483_647, Math.max(interval, cooldownRemaining()))
 }

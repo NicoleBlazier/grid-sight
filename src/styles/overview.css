@@ -1,20 +1,98 @@
-.overview-page { display:grid; gap:var(--space-5); min-width:0; }
-.overview-filters { display:grid; grid-template-columns:minmax(180px,1fr) minmax(165px,.8fr) auto minmax(210px,1.2fr); gap:var(--space-4); align-items:end; }
-.overview-filters .gs-source { align-self:center; }
-.overview-filters .gs-filter { min-width:0; }
-.overview-note { color:var(--color-text-muted); font-size:var(--font-size-xs); line-height:1.5; }
-.overview-page .gs-metric-value { font-size:clamp(1.25rem,2vw,1.875rem); }
-.overview-page .gs-chart-heading h3 { font-size:var(--font-size-lg); }
-.overview-lower { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:var(--space-5); align-items:start; }
-.overview-link { display:inline-flex; align-items:center; min-height:var(--target-min); color:var(--color-primary-hover); font-size:var(--font-size-sm); font-weight:var(--font-weight-medium); text-decoration:none; }
-.overview-link:hover { text-decoration:underline; }
-.overview-deviations { list-style:none; padding:0; margin:0 0 var(--space-3); display:grid; gap:var(--space-4); }
-.overview-deviations p { color:var(--color-text-muted); font-size:var(--font-size-sm); margin-top:var(--space-1); }
-@media(max-width:1199px){.overview-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.overview-filters .gs-button{justify-self:start}.overview-lower{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:639px){.overview-filters{grid-template-columns:minmax(0,1fr)}.overview-page{gap:var(--space-4)}}
+.overview-page {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.overview-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(165px, 0.8fr) auto minmax(210px, 1.2fr);
+  gap: var(--space-4);
+  align-items: end;
+}
+.overview-filters .gs-source {
+  align-self: center;
+}
+.overview-filters .gs-filter {
+  min-width: 0;
+}
+.overview-note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+.overview-page .gs-metric-value {
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+}
+.overview-page .gs-chart-heading h3 {
+  font-size: var(--font-size-lg);
+}
+.overview-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.overview-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--color-primary-hover);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+.overview-link:hover {
+  text-decoration: underline;
+}
+.overview-deviations {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+  display: grid;
+  gap: var(--space-4);
+}
+.overview-deviations p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-1);
+}
+@media (max-width: 1199px) {
+  .overview-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .overview-filters .gs-button {
+    justify-self: start;
+  }
+  .overview-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .overview-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .overview-page {
+    gap: var(--space-4);
+  }
+}
 
-.overview-filters { align-items: start; }
-.overview-filters > .gs-button { align-self: start; margin-top: calc(var(--font-size-sm) * 1.5 + var(--space-2)); }
-.overview-page > .cluster { margin-top: calc(-1 * var(--space-2)); }
-@media (min-width: 1200px) { .overview-filters .gs-source { align-self: start; } }
-@media (max-width: 639px) { .overview-filters > .gs-button { margin-top: 0; } }
+.overview-filters {
+  align-items: start;
+}
+.overview-filters > .gs-button {
+  align-self: start;
+  margin-top: calc(var(--font-size-sm) * 1.5 + var(--space-2));
+}
+.overview-page > .cluster {
+  margin-top: calc(-1 * var(--space-2));
+}
+@media (min-width: 1200px) {
+  .overview-filters .gs-source {
+    align-self: start;
+  }
+}
+@media (max-width: 639px) {
+  .overview-filters > .gs-button {
+    margin-top: 0;
+  }
+}

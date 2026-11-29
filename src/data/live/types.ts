@@ -30,10 +30,21 @@ export interface EiaDay {
 
 export type Granularity = 'hourly' | 'daily'
 export type DemandWindow = 'comparison' | 'forecast' | 'history-ercot' | 'history-eia'
-export interface DemandReading extends DemandPoint { order: number; variance: number | null; quality: string }
+export interface DemandReading extends DemandPoint {
+  order: number
+  variance: number | null
+  quality: string
+}
 
 export type ReportSource = 'ercot' | 'eia'
 export interface ReportRow {
-  id: string; period: string; timestamp: string; scope: string; actual: number | null;
-  forecast: number | null; variance: number | null; quality: string; order: number;
+  id: string
+  period: string
+  timestamp: string
+  scope: string
+  actual: number | null
+  forecast: number | null
+  variance: number | null
+  quality: string
+  order: number
 }

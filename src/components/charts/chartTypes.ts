@@ -5,5 +5,10 @@ export interface DemandPoint {
   actual: number | null
   forecast: number | null
 }
-export interface ZoneReading { id: string; label: string; actual: number | null; forecast: number | null }
+export interface ZoneReading {
+  id: string
+  label: string
+  actual: number | null
+  forecast: number | null
+}
 export type DemandSeries = 'actual' | 'forecast'

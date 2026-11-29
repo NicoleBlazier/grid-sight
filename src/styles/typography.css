@@ -8,12 +8,45 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
-h1, h2, h3, h4, h5, h6 { font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); overflow-wrap: anywhere; }
-h1 { font-size: var(--font-size-2xl); }
-h2 { font-size: var(--font-size-lg); }
-h3 { font-size: var(--font-size-base); }
-h4, h5, h6 { font-size: var(--font-size-sm); }
-small { font-size: var(--font-size-xs); }
-code, kbd, samp, pre { font-family: var(--font-mono); }
-pre { overflow-x: auto; }
-.text-metric { font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); line-height: var(--line-height-tight); font-variant-numeric: tabular-nums; }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: var(--font-size-2xl);
+}
+h2 {
+  font-size: var(--font-size-lg);
+}
+h3 {
+  font-size: var(--font-size-base);
+}
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-sm);
+}
+small {
+  font-size: var(--font-size-xs);
+}
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+}
+pre {
+  overflow-x: auto;
+}
+.text-metric {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  font-variant-numeric: tabular-nums;
+}

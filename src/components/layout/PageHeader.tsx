@@ -11,7 +11,8 @@ export function PageHeader() {
         <p>{page?.description ?? 'The requested page does not exist.'}</p>
       </div>
       <Link to="/settings" className="profile-label" aria-label="Workspace preferences">
-        <span className="profile-full">Demo workspace</span><span className="profile-short">Workspace</span>
+        <span className="profile-full">Demo workspace</span>
+        <span className="profile-short">Workspace</span>
       </Link>
     </header>
   )

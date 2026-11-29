@@ -23,16 +23,33 @@ export function AppShell() {
 
   return (
     <div className={`app-shell${collapsed ? ' app-shell--collapsed' : ''}`}>
-      <a className="skip-link" href="#main-content" onClick={(event) => {
-        event.preventDefault()
-        mainRef.current?.focus()
-        mainRef.current?.scrollIntoView({ block: 'start' })
-      }}>Skip to main content</a>
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault()
+          mainRef.current?.focus()
+          mainRef.current?.scrollIntoView({ block: 'start' })
+        }}
+      >
+        Skip to main content
+      </a>
       <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((value) => !value)} />
-      <main className="workspace-main" id="main-content" ref={mainRef} tabIndex={-1} aria-labelledby="page-title">
+      <main
+        className="workspace-main"
+        id="main-content"
+        ref={mainRef}
+        tabIndex={-1}
+        aria-labelledby="page-title"
+      >
         <PageHeader />
-        <div className="data-banner"><strong>Portfolio demonstration</strong><span>ERCOT and EIA data integration • Not for operational use.</span></div>
-        <div className="page-content"><Outlet /></div>
+        <div className="data-banner">
+          <strong>Portfolio demonstration</strong>
+          <span>ERCOT and EIA data integration • Not for operational use.</span>
+        </div>
+        <div className="page-content">
+          <Outlet />
+        </div>
       </main>
     </div>
   )

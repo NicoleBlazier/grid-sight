@@ -1,5 +1,17 @@
 import type { ReactNode } from 'react'
-export interface EmptyStateProps { title: string; description?: string; action?: ReactNode }
+export interface EmptyStateProps {
+  title: string
+  description?: string
+  action?: ReactNode
+}
 export function EmptyState({ title, description, action }: EmptyStateProps) {
-  return <div className="gs-empty"><div role="status"><h3>{title}</h3>{description && <p className="gs-muted">{description}</p>}</div>{action}</div>
+  return (
+    <div className="gs-empty">
+      <div role="status">
+        <h3>{title}</h3>
+        {description && <p className="gs-muted">{description}</p>}
+      </div>
+      {action}
+    </div>
+  )
 }

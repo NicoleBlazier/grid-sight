@@ -1,6 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { pollingInterval, retryAfterMs, recordRateLimit, cooldownRemaining, refreshInterval } from '../src/data/live/refreshPolicy.ts'
+import {
+  pollingInterval,
+  retryAfterMs,
+  recordRateLimit,
+  cooldownRemaining,
+  refreshInterval,
+} from '../src/data/live/refreshPolicy.ts'
 const today = '2026-11-29'
 test('historical and EIA data do not poll', () => {
   assert.equal(pollingInterval('ERCOT', ['2026-11-28'], today), false)

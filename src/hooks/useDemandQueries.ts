@@ -11,7 +11,8 @@ const cacheOptions = {
   refetchOnReconnect: false,
   refetchIntervalInBackground: false,
   retry: (failureCount: number, error: Error) =>
-    failureCount < 1 && error instanceof ApiRequestError &&
+    failureCount < 1 &&
+    error instanceof ApiRequestError &&
     (error.status === null || error.status >= 500),
 }
 
@@ -19,7 +20,8 @@ export function useErcotDay(date: string, enabled = true) {
   return useQuery({
     ...cacheOptions,
     queryKey: ['demand', 'ERCOT', date] as const,
-    refetchInterval: () => readPreferences().autoRefresh ? refreshInterval('ERCOT', [date], centralToday()) : false,
+    refetchInterval: () =>
+      readPreferences().autoRefresh ? refreshInterval('ERCOT', [date], centralToday()) : false,
     queryFn: ({ signal }) => fetchErcotDay(date, signal),
     enabled: enabled && isDemandDate(date),
   })
