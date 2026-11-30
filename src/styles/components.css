@@ -242,6 +242,28 @@
 .gs-source-heading {
   letter-spacing: 0.025em;
 }
+.gs-field {
+  min-width: 0;
+}
+.gs-field input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 52px;
+  padding-inline: 12px;
+  font-size: 16px;
+  text-align: left;
+}
+.gs-field input[type='date']::-webkit-date-and-time-value {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
 @media (max-width: 639px) {
   .gs-card {
     padding: var(--space-4);
