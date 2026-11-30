@@ -262,3 +262,30 @@
     align-self: start;
   }
 }
+
+/* iOS Safari date input correction */
+@media (max-width: 639px) {
+  .app-shell .gs-field {
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+
+  .app-shell .gs-field input[type='date'] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: var(--field-height);
+    padding-inline: 12px;
+    font-size: 16px;
+  }
+
+  .app-shell input[type='date']::-webkit-date-and-time-value {
+    min-width: 0;
+    margin: 0;
+    text-align: left;
+  }
+}
